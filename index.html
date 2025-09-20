@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiovascular Pharmacology Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 700px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #2980b9, #c0392b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        #start-screen {
+            display: block;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #2980b9, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(to right, #3498db, #e74c3c);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #7f8c8d, #95a5a6);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(to right, #95a5a6, #bdc3c7);
+        }
+        
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background-color: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+        
+        .option:hover {
+            background-color: #dfe6e9;
+            border-color: #2980b9;
+        }
+        
+        .option.selected {
+            background-color: #2980b9;
+            color: white;
+            border-color: #2c3e50;
+        }
+        
+        .option.correct {
+            background-color: #27ae60;
+            color: white;
+            border-color: #219653;
+        }
+        
+        .option.incorrect {
+            background-color: #e74c3c;
+            color: white;
+            border-color: #c0392b;
+        }
+        
+        .timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #2980b9, #c0392b);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .score-display {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+        
+        .feedback {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #ecf0f1;
+        }
+        
+        .correct-feedback {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .incorrect-feedback {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        
+        .heart-icon {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .review-item {
+            text-align: left;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-answer {
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .review-correct {
+            background-color: #e6f7ee;
+            color: #27ae60;
+        }
+        
+        .review-incorrect {
+            background-color: #fde9e7;
+            color: #c0392b;
+        }
+        
+        .review-user-answer {
+            background-color: #ebf5fb;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons .btn {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1><span class="heart-icon">❤️</span> Cardiovascular Pharmacology Quiz <span class="heart-icon">❤️</span></h1>
+            <p>Test your knowledge of cardiovascular drugs, including antihypertensives, antianginal agents, anticoagulants, and more!</p>
+            <p>You'll have <strong>60 seconds</strong> to answer each of the 15 questions. How many can you get right?</p>
+            <button id="start-btn" class="btn">Start Quiz</button>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="question-number">Question <span id="current-question">1</span> of 15</div>
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="timer">Time left: <span id="time">60</span>s</div>
+            <div class="question-text" id="question-text"></div>
+            <div id="options-container"></div>
+            
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn btn-secondary">Previous</button>
+                <button id="skip-btn" class="btn">Skip Question</button>
+            </div>
+        </div>
+        
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="screen">
+            <div id="feedback-message" class="feedback"></div>
+            <div class="navigation-buttons">
+                <button id="review-btn" class="btn btn-secondary">Review Answer</button>
+                <button id="next-btn" class="btn">Next Question</button>
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h1>Quiz Completed! <span class="heart-icon">❤️</span></h1>
+            <div class="score-display">Your score: <span id="score">0</span>/15</div>
+            <p id="results-message"></p>
+            
+            <div id="review-container"></div>
+            
+            <button id="restart-btn" class="btn">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions array based on cardiovascular drugs lecture
+        const questions = [
+            {
+                question: "Which class of antihypertensive drugs works by inhibiting the conversion of angiotensin I to angiotensin II?",
+                options: [
+                    "Beta Blockers",
+                    "Calcium Channel Blockers",
+                    "Angiotensin Converting Enzyme Inhibitors (ACEIs)",
+                    "Thiazide Diuretics"
+                ],
+                correct: 2,
+                explanation: "ACE inhibitors prevent the conversion of angiotensin I to angiotensin II, a potent vasoconstrictor that also promotes aldosterone secretion."
+            },
+            {
+                question: "What is a common side effect of ACE inhibitors that is not typically seen with ARBs?",
+                options: [
+                    "Hyperkalemia",
+                    "Dry cough",
+                    "Hypotension",
+                    "Headache"
+                ],
+                correct: 1,
+                explanation: "ACE inhibitors cause increased bradykinin levels which can lead to a dry cough, while ARBs do not affect bradykinin metabolism."
+            },
+            {
+                question: "Which antihypertensive drug class is preferred in older patients according to the lecture notes?",
+                options: [
+                    "Beta Blockers",
+                    "ACE Inhibitors",
+                    "Calcium Channel Blockers",
+                    "Alpha Blockers"
+                ],
+                correct: 2,
+                explanation: "The notes indicate that in older patients, calcium channel blockers are preferred for hypertension management."
+            },
+            {
+                question: "Which of the following is a potassium-sparing diuretic that works by blocking aldosterone receptors?",
+                options: [
+                    "Furosemide",
+                    "Hydrochlorothiazide",
+                    "Spironolactone",
+                    "Amiloride"
+                ],
+                correct: 2,
+                explanation: "Spironolactone is an aldosterone antagonist that works by blocking aldosterone receptors in the distal nephron."
+            },
+            {
+                question: "What is the mechanism of action of nitrates in treating angina?",
+                options: [
+                    "They block calcium channels in cardiac muscle",
+                    "They reduce heart rate and contractility",
+                    "They form nitric oxide which increases cGMP and causes venodilation",
+                    "They inhibit the renin-angiotensin-aldosterone system"
+                ],
+                correct: 2,
+                explanation: "Nitrates form nitric oxide which increases cyclic GMP, leading to venous dilation and reduced preload, which decreases myocardial oxygen demand."
+            },
+            {
+                question: "Which anticoagulant works by inhibiting vitamin K-dependent clotting factors?",
+                options: [
+                    "Rivaroxaban",
+                    "Dabigatran",
+                    "Warfarin",
+                    "Apixaban"
+                ],
+                correct: 2,
+                explanation: "Warfarin inhibits vitamin K epoxide reductase, preventing the production of vitamin K-dependent clotting factors II, VII, IX, and X."
+            },
+            {
+                question: "What is a serious adverse effect of statins that involves muscle tissue?",
+                options: [
+                    "Hepatotoxicity",
+                    "Myopathy/Rhabdomyolysis",
+                    "Pancreatitis",
+                    "Thyroid dysfunction"
+                ],
+                correct: 1,
+                explanation: "Statins can cause myopathy (muscle pain/weakness) and in rare cases, rhabdomyolysis which is a serious condition involving muscle breakdown."
+            },
+            {
+                question: "Which antiplatelet drug works by inhibiting the P2Y12 ADP receptor?",
+                options: [
+                    "Aspirin",
+                    "Clopidogrel",
+                    "Warfarin",
+                    "Rivaroxaban"
+                ],
+                correct: 1,
+                explanation: "Clopidogrel is a P2Y12 inhibitor that blocks ADP-induced platelet activation and aggregation."
+            },
+            {
+                question: "What is a key monitoring parameter for patients taking warfarin?",
+                options: [
+                    "Serum potassium levels",
+                    "International Normalized Ratio (INR)",
+                    "Liver function tests",
+                    "Creatinine clearance"
+                ],
+                correct: 1,
+                explanation: "Warfarin therapy requires regular monitoring of the International Normalized Ratio (INR) to ensure the blood is appropriately anticoagulated without excessive bleeding risk."
+            },
+            {
+                question: "Which beta blocker is non-selective and blocks both β1 and β2 receptors?",
+                options: [
+                    "Atenolol",
+                    "Metoprolol",
+                    "Propranolol",
+                    "Bisoprolol"
+                ],
+                correct: 2,
+                explanation: "Propranolol is a non-selective beta blocker that blocks both β1 and β2 adrenergic receptors."
+            },
+            {
+                question: "What is a common side effect of calcium channel blockers like amlodipine?",
+                options: [
+                    "Bronchoconstriction",
+                    "Peripheral edema",
+                    "Dry cough",
+                    "Hyperkalemia"
+                ],
+                correct: 1,
+                explanation: "Calcium channel blockers can cause peripheral edema (ankle swelling) due to preferential dilation of pre-capillary arterioles over venules."
+            },
+            {
+                question: "Which drug is a direct thrombin inhibitor used as an anticoagulant?",
+                options: [
+                    "Warfarin",
+                    "Rivaroxaban",
+                    "Dabigatran",
+                    "Apixaban"
+                ],
+                correct: 2,
+                explanation: "Dabigatran is a direct thrombin inhibitor that prevents the conversion of fibrinogen to fibrin."
+            },
+            {
+                question: "What is the primary mechanism of action of thiazide diuretics?",
+                options: [
+                    "Inhibit Na+/K+/2Cl- cotransporter in the thick ascending limb",
+                    "Block epithelial sodium channels in the collecting duct",
+                    "Inhibit Na+/Cl- symporter in the distal tubule",
+                    "Antagonize aldosterone receptors"
+                ],
+                correct: 2,
+                explanation: "Thiazide diuretics work by inhibiting the Na+/Cl- symporter in the distal convoluted tubule of the nephron."
+            },
+            {
+                question: "Which antihypertensive drug can cause a lupus-like syndrome as an adverse effect?",
+                options: [
+                    "Hydralazine",
+                    "Methyldopa",
+                    "Atenolol",
+                    "Lisinopril"
+                ],
+                correct: 0,
+                explanation: "Hydralazine can cause a drug-induced lupus-like syndrome characterized by arthralgia, myalgia, and skin rashes, especially at high doses."
+            },
+            {
+                question: "What is the recommended storage condition for glyceryl trinitrate tablets?",
+                options: [
+                    "In a warm place to maintain potency",
+                    "In the original glass bottle, away from heat",
+                    "In a plastic pill organizer for convenience",
+                    "In the refrigerator to extend shelf life"
+                ],
+                correct: 1,
+                explanation: "GTN tablets should be kept in their original glass bottle away from heat and light, as they are sensitive to degradation and lose potency when exposed to these elements."
+            }
+        ];
+
+        // Game variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 60;
+        let timer;
+        let userAnswers = [];
+        let randomizedQuestions = [];
+
+        // DOM elements
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const feedbackScreen = document.getElementById('feedback-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const skipBtn = document.getElementById('skip-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQuestionElement = document.getElementById('current-question');
+        const timeElement = document.getElementById('time');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreElement = document.getElementById('score');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const resultsMessage = document.getElementById('results-message');
+        const reviewContainer = document.getElementById('review-container');
+
+        // Randomize questions array
+        function randomizeQuestions() {
+            randomizedQuestions = [...questions];
+            for (let i = randomizedQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [randomizedQuestions[i], randomizedQuestions[j]] = [randomizedQuestions[j], randomizedQuestions[i]];
+            }
+        }
+
+        // Start game
+        startBtn.addEventListener('click', startGame);
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+        skipBtn.addEventListener('click', skipQuestion);
+        reviewBtn.addEventListener('click', reviewQuestion);
+        restartBtn.addEventListener('click', restartGame);
+
+        function startGame() {
+            // Randomize questions
+            randomizeQuestions();
+            
+            startScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            // Reset and update UI
+            clearInterval(timer);
+            timeLeft = 60;
+            timeElement.textContent = timeLeft;
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / randomizedQuestions.length) * 100}%`;
+            
+            // Display question
+            questionText.textContent = randomizedQuestions[currentQuestionIndex].question;
+            
+            // Display options
+            optionsContainer.innerHTML = '';
+            randomizedQuestions[currentQuestionIndex].options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option');
+                button.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(button);
+            });
+            
+            // Update navigation buttons
+            prevBtn.style.visibility = currentQuestionIndex > 0 ? 'visible' : 'hidden';
+            
+            // Start timer
+            timer = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            timeElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                // Time's up - mark as incorrect and move to feedback
+                userAnswers[currentQuestionIndex] = {
+                    questionIndex: currentQuestionIndex,
+                    selected: -1,
+                    correct: randomizedQuestions[currentQuestionIndex].correct,
+                    timeUp: true
+                };
+                showFeedback(false, true);
+            }
+        }
+
+        function selectOption(index) {
+            clearInterval(timer);
+            
+            // Disable all options to prevent further selection
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected option
+            options[index].classList.add('selected');
+            
+            // Check if correct
+            const isCorrect = index === randomizedQuestions[currentQuestionIndex].correct;
+            
+            // Mark correct answer
+            options[randomizedQuestions[currentQuestionIndex].correct].classList.add('correct');
+            
+            // If incorrect, mark the selected option as incorrect
+            if (!isCorrect) {
+                options[index].classList.add('incorrect');
+            }
+            
+            // Store answer
+            userAnswers[currentQuestionIndex] = {
+                questionIndex: currentQuestionIndex,
+                selected: index,
+                correct: randomizedQuestions[currentQuestionIndex].correct,
+                isCorrect: isCorrect,
+                timeUp: false
+            };
+            
+            // Update score if correct
+            if (isCorrect) {
+                score++;
+            }
+            
+            // Show feedback after a brief delay
+            setTimeout(() => {
+                showFeedback(isCorrect, false);
+            }, 1500);
+        }
+
+        function showFeedback(isCorrect, timeUp) {
+            gameScreen.style.display = 'none';
+            feedbackScreen.style.display = 'block';
+            
+            if (timeUp) {
+                feedbackMessage.innerHTML = `<p class="incorrect-feedback">Time's up!</p>
+                                            <p>The correct answer was: <strong>${randomizedQuestions[currentQuestionIndex].options[randomizedQuestions[currentQuestionIndex].correct]}</strong></p>
+                                            <p class="explanation">${randomizedQuestions[currentQuestionIndex].explanation}</p>`;
+            } else if (isCorrect) {
+                feedbackMessage.innerHTML = `<p class="correct-feedback">Correct! Well done.</p>
+                                            <p class="explanation">${randomizedQuestions[currentQuestionIndex].explanation}</p>`;
+            } else {
+                feedbackMessage.innerHTML = `<p class="incorrect-feedback">Incorrect.</p>
+                                            <p>The correct answer was: <strong>${randomizedQuestions[currentQuestionIndex].options[randomizedQuestions[currentQuestionIndex].correct]}</strong></p>
+                                            <p class="explanation">${randomizedQuestions[currentQuestionIndex].explanation}</p>`;
+            }
+        }
+
+        function nextQuestion() {
+            feedbackScreen.style.display = 'none';
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < randomizedQuestions.length) {
+                gameScreen.style.display = 'block';
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                gameScreen.style.display = 'block';
+                feedbackScreen.style.display = 'none';
+                showQuestion();
+            }
+        }
+        
+        function skipQuestion() {
+            clearInterval(timer);
+            
+            // Mark as unanswered
+            userAnswers[currentQuestionIndex] = {
+                questionIndex: currentQuestionIndex,
+                selected: -1,
+                correct: randomizedQuestions[currentQuestionIndex].correct,
+                skipped: true
+            };
+            
+            // Move to next question
+            nextQuestion();
+        }
+        
+        function reviewQuestion() {
+            feedbackScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            showQuestion();
+            
+            // If user had already selected an answer, show it
+            if (userAnswers[currentQuestionIndex] && userAnswers[currentQuestionIndex].selected !== -1) {
+                const options = document.querySelectorAll('.option');
+                options[userAnswers[currentQuestionIndex].selected].classList.add('selected');
+                
+                // Disable all options
+                options.forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            }
+        }
+
+        function showResults() {
+            feedbackScreen.style.display = 'none';
+            resultsScreen.style.display = 'block';
+            scoreElement.textContent = score;
+            
+            // Custom message based on score
+            if (score >= 13) {
+                resultsMessage.textContent = "Excellent! You have a strong grasp of cardiovascular pharmacology concepts.";
+            } else if (score >= 10) {
+                resultsMessage.textContent = "Good job! You have a solid understanding of most cardiovascular drug concepts.";
+            } else if (score >= 7) {
+                resultsMessage.textContent = "Not bad! With a bit more study, you'll master these cardiovascular pharmacology concepts.";
+            } else {
+                resultsMessage.textContent = "Keep studying! Review the material and try again. Cardiovascular pharmacology is complex but important.";
+            }
+            
+            // Generate review of answers
+            generateReview();
+        }
+        
+        function generateReview() {
+            reviewContainer.innerHTML = "<h2>Question Review</h2>";
+            
+            randomizedQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const reviewItem = document.createElement('div');
+                reviewItem.classList.add('review-item');
+                
+                let answerStatus = '';
+                let userAnswerText = 'Not answered';
+                let correctAnswerText = question.options[question.correct];
+                
+                if (userAnswer) {
+                    if (userAnswer.skipped) {
+                        answerStatus = 'Skipped';
+                    } else if (userAnswer.timeUp) {
+                        answerStatus = 'Time Up';
+                    } else if (userAnswer.isCorrect) {
+                        answerStatus = 'Correct';
+                        userAnswerText = question.options[userAnswer.selected];
+                    } else {
+                        answerStatus = 'Incorrect';
+                        userAnswerText = userAnswer.selected !== -1 ? question.options[userAnswer.selected] : 'Not answered';
+                    }
+                }
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">${index + 1}. ${question.question}</div>
+                    <div class="review-answer review-user-answer"><strong>Your answer:</strong> ${userAnswerText} ${userAnswer && userAnswer.isCorrect ? '✓' : userAnswer && !userAnswer.isCorrect ? '✗' : ''}</div>
+                    <div class="review-answer review-correct"><strong>Correct answer:</strong> ${correctAnswerText}</div>
+                    <div class="explanation">${question.explanation}</div>
+                    <div><strong>Status:</strong> ${answerStatus}</div>
+                `;
+                
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+
+        function restartGame() {
+            resultsScreen.style.display = 'none';
+            startScreen.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
